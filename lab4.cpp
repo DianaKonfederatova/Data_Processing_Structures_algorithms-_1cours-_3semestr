@@ -42,6 +42,22 @@ void add_vertex_double_indirectness(int D, vertex** p){
     }
 };
 
+void add_vertex_recursion(int D, vertex*& p){
+    if(p == nullptr){
+        p = new vertex(D);
+        p->data = D;
+        p->left = nullptr;
+        p->right = nullptr;
+    }else if (D < p->data){
+        add_vertex_recursion(D, p->left);
+    }else if (D > p->data){
+        add_vertex_recursion(D, p->right);
+    }else{
+        return;
+    }
+  
+}
+
 void left_to_right(vertex* node) {
     if (node == nullptr) return;
     left_to_right(node->left);
@@ -76,6 +92,26 @@ int main(){
         add_vertex_double_indirectness(number, &root);
     }
 
+    std::cout <<"\nДВОЙНАЯ КОСВЕННОСТЬ СДП\n";
+    std::cout << "Обход сверху вниз:\n";
+    top_down(root);
+    std::cout << "\n";
+
+    std::cout << "Обход дерева слева направо:\n";
+    left_to_right(root);
+    std::cout << "\n\n";
+
+    clear(root);
+
+    root = nullptr;
+
+    for(int j = 0; j < 100; j++){
+        int number = A[j];
+        add_vertex_recursion(number, root);
+    }
+
+
+    std::cout <<"\nРЕКУРСИЯ СДП\n";
     std::cout << "Обход сверху вниз:\n";
     top_down(root);
     std::cout << "\n";
